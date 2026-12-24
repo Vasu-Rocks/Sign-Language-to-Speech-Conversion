@@ -1,0 +1,6 @@
+# Only for retraining. The web app itself needs nothing installed.
+mediapipe==1.5.0
+numpy==2.5.5
+opencv-contrib-python==5.1.0.95
+torch==2.16.0  # CPU is enough
+pytest==9.2.0
