@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Language to Speech | Indian Sign Language in the browser</title>
+<meta name="description" content="Fingerspell in Indian Sign Language in front of your webcam and hear it spoken. Runs entirely in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Sign Language to Speech</h1>
+  <p>Fingerspell in Indian Sign Language and hear it spoken. Video is processed on your device and never uploaded.</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="tabs" role="group" aria-label="Activity">
+      <button type="button" data-activity="write" aria-pressed="true">Write</button>
+      <button type="button" data-activity="practise" aria-pressed="false">Practise</button>
+    </div>
+    <div class="tabs" role="group" aria-label="Signs to recognise">
+      <button type="button" data-mode="letters" aria-pressed="true">Letters</button>
+      <button type="button" data-mode="numbers" aria-pressed="false">Numbers</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <section aria-label="Camera">
+      <div class="stage" id="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="intro" id="intro">
+          <button type="button" class="primary" id="start">Start camera</button>
+          <p id="status" role="status">Or try it with a photo of a sign.</p>
+        </div>
+        <div class="reading" id="reading" hidden>
+          <span id="sign"></span>
+          <span id="hint"></span>
+          <div class="hold"><div id="hold"></div></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="stop" hidden>Stop camera</button>
+        <button type="button" id="restart" hidden>Use the camera</button>
+        <label class="button">Use a photo<input type="file" id="photo" accept="image/*"></label>
+      </div>
+    </section>
+
+    <section id="write" aria-label="Your text">
+      <h2>Your text</h2>
+      <output id="text" class="text" aria-live="polite"></output>
+      <div class="actions">
+        <button type="button" class="primary" id="speak">Speak</button>
+        <button type="button" id="space">Space</button>
+        <button type="button" id="backspace">Delete</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <label class="check"><input type="checkbox" id="autospeak" checked> Speak each word when I finish it</label>
+      <ul class="tips">
+        <li>Hold a sign for about a second to type it.</li>
+        <li>Lower your hands briefly to repeat a letter.</li>
+        <li>Lower them for longer to end the word.</li>
+      </ul>
+    </section>
+
+    <section id="practise" aria-label="Practice" hidden>
+      <h2>Sign this: <span id="target"></span></h2>
+      <div id="target-drawing" class="target-drawing"></div>
+      <p id="feedback" role="status"></p>
+      <div class="actions">
+        <button type="button" id="skip">Skip</button>
+        <span id="score"></span>
+      </div>
+    </section>
+  </div>
+
+  <section class="guide">
+    <h2>Sign guide</h2>
+    <p>Typical hand positions, drawn from the training data. Either hand can lead.</p>
+    <div id="guide" class="guide-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Recognises still signs for A–Z and 1–9. It is a learning project, not a replacement for an interpreter.
+  <a href="https://github.com/Vasu-Rocks/Sign-Language-to-Speech-Conversion">Source code and accuracy results</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
